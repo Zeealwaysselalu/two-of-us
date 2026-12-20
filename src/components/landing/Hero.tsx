@@ -38,32 +38,46 @@ export function Hero({
     <section className="min-h-[calc(100dvh-72px)] border-b border-hairline flex items-center py-12 lg:py-16">
       <div className="max-w-[1200px] mx-auto w-full px-5 sm:px-8 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <div className="lg:col-span-7">
-          <div className="hero-rise inline-flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] uppercase tracking-[0.16em] text-terracotta mb-5" style={{ '--d': '40ms' } as React.CSSProperties}>
+          <div
+            className="hero-rise inline-flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] uppercase tracking-[0.16em] text-terracotta mb-5"
+            style={{ '--d': '40ms' } as React.CSSProperties}
+          >
             <span>UNDANGAN DIGITAL RAMAH BUDGET</span>
             <span className="text-warm-stone" aria-hidden="true">
               /
             </span>
-            <span className="text-warm-stone">MULAI RP 49.000 SEKALI BAYAR</span>
+            <span className="text-warm-stone">
+              MULAI RP 49.000 SEKALI BAYAR
+            </span>
           </div>
 
-          <h1 className="hero-rise font-serif text-[2.65rem] sm:text-6xl lg:text-[4.2rem] leading-[1.03] font-normal tracking-[-0.018em] text-deep-charcoal mb-6" style={{ '--d': '110ms' } as React.CSSProperties}>
+          <h1
+            className="hero-rise font-serif text-[2.65rem] sm:text-6xl lg:text-[4.2rem] leading-[1.03] font-normal tracking-[-0.018em] text-deep-charcoal mb-6"
+            style={{ '--d': '110ms' } as React.CSSProperties}
+          >
             Undangan pernikahan rapi &amp;{' '}
             <em className="italic text-terracotta">album foto QR</em> tanpa
             menguras budget.
           </h1>
 
-          <p className="hero-rise text-base sm:text-[17px] leading-[1.68] text-warm-stone max-w-xl mb-8" style={{ '--d': '190ms' } as React.CSSProperties}>
+          <p
+            className="hero-rise text-base sm:text-[17px] leading-[1.68] text-warm-stone max-w-xl mb-8"
+            style={{ '--d': '190ms' } as React.CSSProperties}
+          >
             Dirancang khusus untuk pasangan yang ingin tampilan elegan dengan
-            biaya hemat. Pilih template siap pakai, sebar link WhatsApp personal,
-            lalu biarkan tamu memindai QR di lokasi acara untuk foto bareng dan
-            berbagi hasil fotonya di satu tautan{' '}
+            biaya hemat. Pilih template siap pakai, sebar link WhatsApp
+            personal, lalu biarkan tamu memindai QR di lokasi acara untuk foto
+            bareng dan berbagi hasil fotonya di satu tautan{' '}
             <span className="font-mono text-xs sm:text-[13px] text-deep-charcoal bg-soft-linen border border-hairline px-1.5 py-0.5 rounded">
               twoofus.id/{slug}/album
             </span>
             .
           </p>
 
-          <div className="hero-rise flex flex-wrap items-center gap-3.5 mb-12" style={{ '--d': '260ms' } as React.CSSProperties}>
+          <div
+            className="hero-rise flex flex-wrap items-center gap-3.5 mb-12"
+            style={{ '--d': '260ms' } as React.CSSProperties}
+          >
             <a
               href="#studio"
               onClick={toStudio}
@@ -100,7 +114,10 @@ export function Hero({
             </AlbumLink>
           </div>
 
-          <div className="hero-rise grid grid-cols-3 gap-4 sm:gap-6 pt-6 border-t border-hairline" style={{ '--d': '330ms' } as React.CSSProperties}>
+          <div
+            className="hero-rise grid grid-cols-3 gap-4 sm:gap-6 pt-6 border-t border-hairline"
+            style={{ '--d': '330ms' } as React.CSSProperties}
+          >
             <div>
               <span className="block font-mono text-sm sm:text-base font-medium text-deep-charcoal tabular-nums">
                 Rp 39rb
@@ -129,7 +146,10 @@ export function Hero({
         </div>
 
         <div className="lg:col-span-5">
-          <div className="hero-rise relative max-w-md mx-auto lg:ml-auto" style={{ '--d': '220ms' } as React.CSSProperties}>
+          <div
+            className="hero-rise relative max-w-md mx-auto lg:ml-auto"
+            style={{ '--d': '220ms' } as React.CSSProperties}
+          >
             <CornerFlourish
               className="orn-hero pointer-events-none absolute -top-10 -left-10 w-16 h-16 text-terracotta/80"
               style={{ '--d': '480ms' } as React.CSSProperties}
@@ -138,10 +158,6 @@ export function Hero({
               className="orn-hero pointer-events-none absolute -bottom-10 -right-10 w-16 h-16 rotate-180 text-terracotta"
               style={{ '--d': '620ms' } as React.CSSProperties}
             />
-            <ArchFrame
-              className="orn-hero pointer-events-none absolute -inset-x-4 -top-5 -bottom-5 text-terracotta/80"
-              style={{ '--d': '300ms' } as React.CSSProperties}
-            />
             <div className="hero-photo relative aspect-[4/5] w-full rounded-md overflow-hidden border border-hairline bg-soft-linen">
               <img
                 src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=85"
@@ -149,9 +165,16 @@ export function Hero({
                 className="w-full h-full object-cover"
               />
             </div>
+            <ArchFrame
+              className="orn-hero pointer-events-none absolute -inset-x-4 -top-5 -bottom-5 text-terracotta/80"
+              style={{ '--d': '300ms' } as React.CSSProperties}
+            />
 
             <div className="relative sm:absolute sm:-left-8 sm:-bottom-6 mt-4 sm:mt-0 sm:w-[300px] bg-paper-low border border-hairline-strong rounded-md p-5 shadow-[0_22px_50px_-24px_rgba(28,26,23,0.28)]">
-              <Flourish className="orn-hero mx-auto mb-3 w-[128px] text-terracotta" style={{ '--d': '700ms' } as React.CSSProperties} />
+              <Flourish
+                className="orn-hero mx-auto mb-3 w-[128px] text-terracotta"
+                style={{ '--d': '700ms' } as React.CSSProperties}
+              />
               <div className="flex items-center justify-between font-mono text-[10px] text-warm-stone pb-3 mb-3 border-b border-hairline">
                 <span id="hero-card-theme-tag">{themeLabel}</span>
                 <span className="text-forest">AKTIF</span>
