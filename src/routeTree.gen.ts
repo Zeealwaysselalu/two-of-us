@@ -10,12 +10,18 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as StudioRouteImport } from './routes/studio'
 import { Route as AlbumSlugRouteImport } from './routes/album.$slug'
 import { Route as DemoSlugRouteImport } from './routes/demo.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StudioRoute = StudioRouteImport.update({
+  id: '/studio',
+  path: '/studio',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AlbumSlugRoute = AlbumSlugRouteImport.update({
@@ -31,30 +37,34 @@ const DemoSlugRoute = DemoSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/studio': typeof StudioRoute
   '/album/$slug': typeof AlbumSlugRoute
   '/demo/$slug': typeof DemoSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/studio': typeof StudioRoute
   '/album/$slug': typeof AlbumSlugRoute
   '/demo/$slug': typeof DemoSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/studio': typeof StudioRoute
   '/album/$slug': typeof AlbumSlugRoute
   '/demo/$slug': typeof DemoSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/album/$slug' | '/demo/$slug'
+  fullPaths: '/' | '/studio' | '/album/$slug' | '/demo/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/album/$slug' | '/demo/$slug'
-  id: '__root__' | '/' | '/album/$slug' | '/demo/$slug'
+  to: '/' | '/studio' | '/album/$slug' | '/demo/$slug'
+  id: '__root__' | '/' | '/studio' | '/album/$slug' | '/demo/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  StudioRoute: typeof StudioRoute
   AlbumSlugRoute: typeof AlbumSlugRoute
   DemoSlugRoute: typeof DemoSlugRoute
 }
@@ -66,6 +76,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/studio': {
+      id: '/studio'
+      path: '/studio'
+      fullPath: '/studio'
+      preLoaderRoute: typeof StudioRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/album/$slug': {
@@ -87,6 +104,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  StudioRoute: StudioRoute,
   AlbumSlugRoute: AlbumSlugRoute,
   DemoSlugRoute: DemoSlugRoute,
 }
