@@ -34,13 +34,13 @@ export function useAmbientAudio() {
 
   const start = useCallback(() => {
     try {
-      const Win = window as Window & {
+      const Win = window as unknown as {
+        AudioContext?: typeof AudioContext
         webkitAudioContext?: typeof AudioContext
       }
       const AC = Win.AudioContext ?? Win.webkitAudioContext
       if (!AC) return
-      ctxRef.current ??= new AC()
-      const ctx = ctxRef.current
+      const ctx = (ctxRef.current ??= new AC())
       if (ctx.state === 'suspended') void ctx.resume()
       if (playingRef.current) return
 
