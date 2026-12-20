@@ -3,6 +3,16 @@ import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 import { TanStackDevtools } from '@tanstack/react-devtools'
 
 import appCss from '../styles.css?url'
+import {
+  OG_DESCRIPTION,
+  OG_IMAGE,
+  OG_IMAGE_ALT,
+  OG_TITLE,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_TITLE,
+  SITE_URL,
+} from '#/lib/seo'
 
 const FONT_HREF =
   'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap'
@@ -17,26 +27,25 @@ export const Route = createRootRoute({
         name: 'viewport',
         content: 'width=device-width, initial-scale=1.0',
       },
-      {
-        title:
-          'Two Of Us — Website Undangan Pernikahan Hemat & Album Foto QR',
-      },
-      {
-        name: 'description',
-        content:
-          'Platform pembuat website undangan pernikahan siap pakai untuk pasangan berbudget minim. Mulai Rp 49.000 sekali bayar, dilengkapi fitur Scan QR Album Foto Bersama tamu.',
-      },
-      {
-        property: 'og:title',
-        content:
-          'Two Of Us — Undangan Digital Hemat & Album Foto QR Bersama',
-      },
-      {
-        property: 'og:description',
-        content:
-          'Pilih template undangan siap pakai, kirim link personal WhatsApp, dan kumpulkan foto bareng tamu lewat scan QR ke satu tautan album bersama.',
-      },
+      { title: SITE_TITLE },
+      { name: 'description', content: SITE_DESCRIPTION },
+      { name: 'robots', content: 'index, follow, max-image-preview:large' },
+      { name: 'theme-color', content: '#f7f4ee' },
       { property: 'og:type', content: 'website' },
+      { property: 'og:site_name', content: SITE_NAME },
+      { property: 'og:locale', content: 'id_ID' },
+      { property: 'og:title', content: OG_TITLE },
+      { property: 'og:description', content: OG_DESCRIPTION },
+      { property: 'og:image', content: OG_IMAGE },
+      { property: 'og:image:type', content: 'image/png' },
+      { property: 'og:image:width', content: '1200' },
+      { property: 'og:image:height', content: '630' },
+      { property: 'og:image:alt', content: OG_IMAGE_ALT },
+      { name: 'twitter:card', content: 'summary_large_image' },
+      { name: 'twitter:title', content: OG_TITLE },
+      { name: 'twitter:description', content: OG_DESCRIPTION },
+      { name: 'twitter:image', content: OG_IMAGE },
+      { name: 'twitter:image:alt', content: OG_IMAGE_ALT },
     ],
     links: [
       { rel: 'stylesheet', href: appCss },
@@ -46,6 +55,7 @@ export const Route = createRootRoute({
         href: 'https://fonts.gstatic.com',
         crossOrigin: 'anonymous',
       },
+      { rel: 'preconnect', href: SITE_URL },
       { rel: 'stylesheet', href: FONT_HREF },
       { rel: 'stylesheet', href: MATERIAL_HREF },
     ],
@@ -57,6 +67,12 @@ function RootDocument({ children }: { children: React.ReactNode }) {
   return (
     <html lang="id">
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(localStorage.getItem('twoofus-intro-done')==='1'){document.documentElement.classList.add('is-ready','intro-done')}}catch(e){}",
+          }}
+        />
         <HeadContent />
       </head>
       <body className="bg-warm-ivory text-deep-charcoal paper-surface-grain selection:bg-terracotta/15 selection:text-deep-charcoal">
