@@ -158,6 +158,7 @@ export function InvitationPage({ data }: { data: InvitationData }) {
   const [cd, setCd] = useState({ d: '00', h: '00', m: '00', s: '00', note: '' })
 
   const openTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const lastFocusRef = useRef<HTMLElement | null>(null)
   const audio = useAmbientAudio()
   const lenisRef = useLenis()
 
@@ -209,11 +210,18 @@ export function InvitationPage({ data }: { data: InvitationData }) {
 
   useEffect(() => {
     if (!lightbox) return
+    lastFocusRef.current = document.activeElement as HTMLElement | null
+    requestAnimationFrame(() =>
+      document.getElementById('lightbox-close-btn')?.focus(),
+    )
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setLightbox(null)
     }
     document.addEventListener('keydown', onKey)
-    return () => document.removeEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      lastFocusRef.current?.focus()
+    }
   }, [lightbox])
 
   const pinCover = useCallback(() => {
@@ -249,7 +257,7 @@ export function InvitationPage({ data }: { data: InvitationData }) {
     void navigate({
       to: '/demo/$slug',
       params: { slug },
-      search: (prev) => ({ ...prev, theme: next }),
+      search: (prev) => ({ ...prev, theme: next, to: prev.to ?? guest }),
       replace: true,
     })
   }
@@ -416,6 +424,8 @@ export function InvitationPage({ data }: { data: InvitationData }) {
 
       <div
         id="inv-body"
+        aria-hidden={!coverHidden}
+        inert={!coverHidden}
         className={`max-w-md mx-auto min-h-[100dvh] border-x inv-border pt-16 pb-20 ${
           bodyEntering ? 'is-entering' : ''
         }`}
