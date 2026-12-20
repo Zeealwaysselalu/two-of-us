@@ -150,6 +150,10 @@ details > summary::-webkit-details-marker {
   visibility: hidden;
   pointer-events: none;
 }
+/* Set by the inline head script on repeat visits so it never flashes */
+html.intro-done #brand-preloader {
+  display: none;
+}
 /* Preloader ornaments draw on their own, before html.is-ready exists */
 .preloader-orn .orn-draw {
   stroke-dashoffset: 1;
@@ -221,7 +225,11 @@ details > summary::-webkit-details-marker {
   color: color-mix(in srgb, var(--inv-ink) 85%, transparent) !important;
 }
 #inv-cover .inv-accent-soft {
-  color: color-mix(in srgb, var(--inv-accent-soft) 92%, var(--inv-ink)) !important;
+  color: color-mix(
+    in srgb,
+    var(--inv-accent-soft) 92%,
+    var(--inv-ink)
+  ) !important;
 }
 .inv-accent {
   color: var(--inv-accent) !important;
@@ -319,7 +327,8 @@ details[open] .faq-answer {
 .orn-draw {
   stroke-dasharray: 1;
   stroke-dashoffset: 0;
-  transition: stroke-dashoffset 1500ms cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms);
+  transition: stroke-dashoffset 1500ms cubic-bezier(0.22, 1, 0.36, 1)
+    var(--d, 0ms);
 }
 .orn-draw.is-pending {
   stroke-dashoffset: 1;
@@ -348,7 +357,8 @@ html.is-ready .orn-hero {
   }
 }
 html.is-ready .hero-rise {
-  animation: hero-rise 760ms cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) backwards;
+  animation: hero-rise 760ms cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms)
+    backwards;
 }
 
 /* Nav link underline grows from the cursor side */
@@ -371,6 +381,11 @@ html.is-ready .hero-rise {
 .nav-link:focus-visible::after {
   transform: scaleX(1);
   transform-origin: left center;
+}
+.nav-link.is-active::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+  background: var(--accent-terracotta);
 }
 .reveal-el {
   transition-delay: var(--rv-d, 0ms);
