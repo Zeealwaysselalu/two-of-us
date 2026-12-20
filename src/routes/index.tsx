@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { useCallback, useRef, useState } from 'react'
+import { useState } from 'react'
 import { BrandPreloader } from '#/components/BrandPreloader'
 import { Faq } from '#/components/landing/Faq'
 import { Features } from '#/components/landing/Features'
@@ -11,31 +11,44 @@ import { Studio } from '#/components/landing/Studio'
 import { Templates } from '#/components/landing/Templates'
 import { useLenis } from '#/hooks/useLenis'
 import { useScrollReveal } from '#/hooks/useScrollReveal'
-import {
-  formatIndonesianDate,
-  slugifyCouple,
-} from '#/lib/helpers'
+import { formatIndonesianDate, slugifyCouple } from '#/lib/helpers'
 import { DEFAULT_STUDIO_STATE } from '#/lib/studio-state'
-import type { AppTab, StudioState } from '#/lib/studio-state'
+import type { StudioState } from '#/lib/studio-state'
+import { SITE_NAME, SITE_URL } from '#/lib/seo'
 import { INV_THEMES } from '#/lib/themes'
 import type { ThemeKey } from '#/lib/themes'
 
-export const Route = createFileRoute('/')({ component: Home })
+export const Route = createFileRoute('/')({
+  head: () => ({
+    meta: [{ property: 'og:url', content: `${SITE_URL}/` }],
+    links: [
+      { rel: 'canonical', href: `${SITE_URL}/` },
+      { rel: 'alternate', hrefLang: 'id', href: `${SITE_URL}/` },
+      { rel: 'alternate', hrefLang: 'x-default', href: `${SITE_URL}/` },
+    ],
+    scripts: [
+      {
+        type: 'application/ld+json',
+        children: JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'WebSite',
+          name: SITE_NAME,
+          url: `${SITE_URL}/`,
+          inLanguage: 'id-ID',
+          description:
+            'Website undangan pernikahan digital hemat dengan Album Foto QR bersama, mulai Rp 49.000 sekali bayar.',
+        }),
+      },
+    ],
+  }),
+  component: Home,
+})
 
 function Home() {
   const [state, setState] = useState<StudioState>(DEFAULT_STUDIO_STATE)
-  const [activeTab, setActiveTabState] = useState<AppTab>('editor')
-  const [replayToken, setReplayToken] = useState(0)
-  const progressRef = useRef<(() => void) | null>(null)
 
-  const lenisRef = useLenis({
-    onScroll: () => progressRef.current?.(),
-  })
+  const lenisRef = useLenis()
   useScrollReveal(true)
-
-  const setActiveTab = useCallback((tab: AppTab, _fromScroll?: boolean) => {
-    setActiveTabState(tab)
-  }, [])
 
   const slug = slugifyCouple(state.couple)
   const dateLabel = formatIndonesianDate(state.dateIso)
@@ -43,12 +56,9 @@ function Home() {
 
   return (
     <>
-      <BrandPreloader lenisRef={lenisRef} replayToken={replayToken} />
+      <BrandPreloader lenisRef={lenisRef} />
       <div id="page-landing" className="min-h-[100dvh] flex flex-col">
-        <Navbar
-          lenisRef={lenisRef}
-          onReplayIntro={() => setReplayToken((n) => n + 1)}
-        />
+        <Navbar lenisRef={lenisRef} />
         <main id="top" className="flex-1">
           <Hero
             couple={state.couple}
@@ -61,14 +71,7 @@ function Home() {
             location={state.location}
             lenisRef={lenisRef}
           />
-          <Studio
-            state={state}
-            setState={setState}
-            lenisRef={lenisRef}
-            activeTab={activeTab}
-            setActiveTab={setActiveTab}
-            onScrollProgress={progressRef}
-          />
+          <Studio state={state} setState={setState} />
           <Templates
             couple={state.couple}
             guest={state.guest}
@@ -76,7 +79,6 @@ function Home() {
             location={state.location}
             onPickTheme={(theme: ThemeKey) => {
               setState((s) => ({ ...s, theme }))
-              setActiveTabState('editor')
             }}
           />
           <Features couple={state.couple} dateIso={state.dateIso} slug={slug} />
