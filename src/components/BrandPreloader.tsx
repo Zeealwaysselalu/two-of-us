@@ -1,10 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type Lenis from 'lenis'
-import {
-  BRAND_STROKES,
-  PRELOADER_SPEED,
-  SVG_NS,
-} from '#/lib/brand-strokes'
+import { BRAND_STROKES, PRELOADER_SPEED, SVG_NS } from '#/lib/brand-strokes'
 import {
   clamp01,
   easeInOutQuart,
@@ -16,11 +12,27 @@ import { FlowerVine, RootCorner } from '#/components/landing/Ornaments'
 
 type Props = {
   lenisRef: React.RefObject<Lenis | null>
-  replayToken: number
-  onSkip?: () => void
 }
 
-export function BrandPreloader({ lenisRef, replayToken }: Props) {
+const INTRO_DONE_KEY = 'twoofus-intro-done'
+
+function isIntroDone(): boolean {
+  try {
+    return localStorage.getItem(INTRO_DONE_KEY) === '1'
+  } catch {
+    return false
+  }
+}
+
+function markIntroDone() {
+  try {
+    localStorage.setItem(INTRO_DONE_KEY, '1')
+  } catch {
+    // Ignore storage errors in private mode
+  }
+}
+
+export function BrandPreloader({ lenisRef }: Props) {
   const rootRef = useRef<HTMLDivElement>(null)
   const layerRef = useRef<SVGGElement>(null)
   const penRef = useRef<SVGCircleElement>(null)
@@ -40,9 +52,15 @@ export function BrandPreloader({ lenisRef, replayToken }: Props) {
         cancelAnimationFrame(rafRef.current)
         rafRef.current = null
       }
+      markIntroDone()
       setHidden(true)
       document.documentElement.classList.add('is-ready')
       unlockPageScroll(lenisRef.current)
+    }
+
+    if (isIntroDone()) {
+      finishImmediately()
+      return
     }
 
     const play = () => {
@@ -158,6 +176,7 @@ export function BrandPreloader({ lenisRef, replayToken }: Props) {
           rafRef.current = requestAnimationFrame(tick)
         } else {
           rafRef.current = null
+          markIntroDone()
           setHidden(true)
           document.documentElement.classList.add('is-ready')
           if (!unlocked) unlockPageScroll(lenisRef.current)
@@ -173,7 +192,7 @@ export function BrandPreloader({ lenisRef, replayToken }: Props) {
       if (rafRef.current !== null) cancelAnimationFrame(rafRef.current)
       unlockPageScroll(lenisRef.current)
     }
-  }, [lenisRef, replayToken])
+  }, [lenisRef])
 
   return (
     <div
@@ -201,7 +220,6 @@ export function BrandPreloader({ lenisRef, replayToken }: Props) {
       </svg>
 
       <div
-        key={`preloader-corners-${replayToken}`}
         className="pointer-events-none absolute inset-3 sm:inset-6"
         aria-hidden="true"
       >
@@ -212,7 +230,7 @@ export function BrandPreloader({ lenisRef, replayToken }: Props) {
       </div>
 
       <div className="relative z-10 flex flex-col items-center justify-center px-6 w-full max-w-2xl">
-        <div key={replayToken} className="preloader-orn relative w-full max-w-[520px]">
+        <div className="preloader-orn relative w-full max-w-[520px]">
           <FlowerVine className="hidden sm:block absolute left-0 top-0 w-24 text-terracotta/85 -translate-y-[58%] -translate-x-[28%]" />
           <FlowerVine className="hidden sm:block absolute right-0 bottom-0 w-24 text-terracotta/85 translate-y-[58%] translate-x-[28%] rotate-180" />
           <svg
@@ -238,23 +256,6 @@ export function BrandPreloader({ lenisRef, replayToken }: Props) {
           aria-hidden="true"
         />
       </div>
-
-      <button
-        id="skip-brand-preloader"
-        type="button"
-        className="fixed bottom-6 right-6 z-20 font-mono text-[11px] uppercase tracking-widest text-warm-stone hover:text-deep-charcoal px-3 py-2 rounded border border-hairline bg-paper-low/80 backdrop-blur-sm"
-        onClick={() => {
-          if (rafRef.current !== null) {
-            cancelAnimationFrame(rafRef.current)
-            rafRef.current = null
-          }
-          setHidden(true)
-          document.documentElement.classList.add('is-ready')
-          unlockPageScroll(lenisRef.current)
-        }}
-      >
-        Lewati
-      </button>
     </div>
   )
 }
