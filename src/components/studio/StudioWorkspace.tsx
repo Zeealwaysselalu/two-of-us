@@ -185,9 +185,9 @@ export function StudioWorkspace({
           <div className="bg-soft-linen/90 border-b border-hairline px-4 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
             <div className="flex items-center gap-3">
               <div className="flex items-center gap-1.5" aria-hidden="true">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f57]" />
-                <span className="w-2.5 h-2.5 rounded-full bg-[#febc2e]" />
-                <span className="w-2.5 h-2.5 rounded-full bg-[#28c840]" />
+                <span className="w-2.5 h-2.5 rounded-full bg-hairline-strong" />
+                <span className="w-2.5 h-2.5 rounded-full bg-hairline-strong" />
+                <span className="w-2.5 h-2.5 rounded-full bg-hairline-strong" />
               </div>
               <span className="font-mono text-[11px] text-warm-stone border-l border-hairline pl-3">
                 studio.twoofus.id /{' '}
@@ -205,7 +205,7 @@ export function StudioWorkspace({
               {previewBtn}
               <span
                 id="studio-step-counter"
-                className="hidden sm:inline-block font-mono text-[11px] uppercase tracking-widest text-terracotta tabular-nums"
+                className="hidden font-mono text-[11px] uppercase tracking-widest text-terracotta tabular-nums"
               >
                 {meta.step}
               </span>
@@ -791,7 +791,7 @@ export function StudioWorkspace({
               <div className="flex items-center justify-between px-3 py-1.5 mb-2 bg-soft-linen rounded-t-[18px] border-b border-hairline">
                 <span
                   id="phone-chrome-url"
-                  className="font-mono text-[10px] text-deep-charcoal truncate"
+                  className="font-mono text-[11px] text-deep-charcoal truncate"
                 >
                   {`twoofus.id/${slug}`}
                 </span>
@@ -936,14 +936,14 @@ export function StudioWorkspace({
                   </div>
                 )}
               </div>
-              <button
-                type="button"
-                className="lg:hidden mt-4 min-h-[44px] px-3.5 text-[11px] font-medium rounded border border-hairline-strong bg-warm-ivory text-deep-charcoal"
-                onClick={() => setPhoneOpen(false)}
-              >
-                Tutup Pratinjau
-              </button>
             </div>
+            <button
+              type="button"
+              className="lg:hidden mt-4 min-h-[44px] px-3.5 text-[11px] font-medium rounded border border-hairline-strong bg-warm-ivory text-deep-charcoal"
+              onClick={() => setPhoneOpen(false)}
+            >
+              Tutup Pratinjau
+            </button>
           </div>
         </div>
       </div>
