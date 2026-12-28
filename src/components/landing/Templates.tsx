@@ -231,7 +231,7 @@ export function Templates({
                     <button
                       type="button"
                       data-pick-theme={card.key}
-                      className="pick-theme-studio text-deep-charcoal underline underline-offset-4 hover:text-terracotta"
+                      className="pick-theme-studio border border-hairline px-2.5 py-1 rounded text-deep-charcoal hover:border-terracotta hover:text-terracotta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta"
                       onClick={() => {
                         onPickTheme(card.key)
                         const el = document.getElementById('studio')
