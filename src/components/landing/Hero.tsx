@@ -34,6 +34,17 @@ export function Hero({
     smoothScrollToY(lenisRef.current, Math.max(0, y))
   }
 
+  const tilt = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== 'mouse') return
+    const r = e.currentTarget.getBoundingClientRect()
+    e.currentTarget.style.setProperty('--ty', String(((e.clientX - r.left) / r.width - 0.5) * -2))
+    e.currentTarget.style.setProperty('--tx', String(((e.clientY - r.top) / r.height - 0.5) * -2))
+  }
+  const untilt = (e: React.PointerEvent<HTMLDivElement>) => {
+    e.currentTarget.style.removeProperty('--tx')
+    e.currentTarget.style.removeProperty('--ty')
+  }
+
   return (
     <section className="min-h-[calc(100dvh-72px)] border-b border-hairline flex items-center py-12 lg:py-16">
       <div className="max-w-[1200px] mx-auto w-full px-5 sm:px-8 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -102,7 +113,7 @@ export function Hero({
               dateIso={dateIso}
               location={location}
               id="hero-album-btn"
-              className="taste-btn inline-flex items-center justify-center gap-2 min-h-[48px] px-5 text-sm font-medium bg-warm-ivory text-forest border border-forest/30 rounded hover:bg-forest/5"
+              className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-2 text-sm font-medium text-forest hover:underline underline-offset-4"
             >
               <span
                 className="material-symbols-outlined text-base"
@@ -120,7 +131,7 @@ export function Hero({
           >
             <div>
               <span className="block font-mono text-sm sm:text-base font-medium text-deep-charcoal tabular-nums">
-                Rp 39rb
+                Rp 49rb
               </span>
               <span className="block text-xs text-warm-stone mt-0.5">
                 Sekali bayar, ramah budget
@@ -147,15 +158,17 @@ export function Hero({
 
         <div className="lg:col-span-5">
           <div
-            className="hero-rise relative max-w-md mx-auto lg:ml-auto"
+            className="hero-rise hero-stage relative max-w-md mx-auto lg:ml-auto"
             style={{ '--d': '220ms' } as React.CSSProperties}
+            onPointerMove={tilt}
+            onPointerLeave={untilt}
           >
             <CornerFlourish
-              className="orn-hero pointer-events-none absolute -top-10 -left-10 w-16 h-16 text-terracotta/80"
+              className="orn-hero pointer-events-none absolute -top-4 -left-4 w-11 h-11 sm:-top-10 sm:-left-10 sm:w-16 sm:h-16 text-terracotta/80"
               style={{ '--d': '480ms' } as React.CSSProperties}
             />
             <CornerFlourish
-              className="orn-hero pointer-events-none absolute -bottom-10 -right-10 w-16 h-16 rotate-180 text-terracotta"
+              className="orn-hero pointer-events-none absolute -bottom-4 -right-4 w-11 h-11 sm:-bottom-10 sm:-right-10 sm:w-16 sm:h-16 rotate-180 text-terracotta"
               style={{ '--d': '620ms' } as React.CSSProperties}
             />
             <div className="hero-photo relative aspect-[4/5] w-full rounded-md overflow-hidden border border-hairline bg-soft-linen">
@@ -170,17 +183,18 @@ export function Hero({
               style={{ '--d': '300ms' } as React.CSSProperties}
             />
 
-            <div className="relative sm:absolute sm:-left-8 sm:-bottom-6 mt-4 sm:mt-0 sm:w-[300px] bg-paper-low border border-hairline-strong rounded-md p-5 shadow-[0_22px_50px_-24px_rgba(28,26,23,0.28)]">
+            <div className="hero-card-float relative sm:absolute sm:-left-8 sm:-bottom-6 mt-4 sm:mt-0 sm:w-[300px] bg-paper-low border border-hairline-strong rounded-md p-5 shadow-[0_22px_50px_-24px_rgba(28,26,23,0.28)]">
               <Flourish
-                className="orn-hero mx-auto mb-3 w-[128px] text-terracotta"
+                widthClass="w-[128px]"
+                className="orn-hero mx-auto mb-3 text-terracotta"
                 style={{ '--d': '700ms' } as React.CSSProperties}
               />
-              <div className="flex items-center justify-between font-mono text-[10px] text-warm-stone pb-3 mb-3 border-b border-hairline">
+              <div className="flex items-center justify-between font-mono text-[11px] text-warm-stone pb-3 mb-3 border-b border-hairline">
                 <span id="hero-card-theme-tag">{themeLabel}</span>
                 <span className="text-forest">AKTIF</span>
               </div>
               <div className="text-center py-2">
-                <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-terracotta mb-1">
+                <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-terracotta mb-1">
                   THE WEDDING OF
                 </p>
                 <p
@@ -191,7 +205,7 @@ export function Hero({
                 </p>
                 <p
                   id="hero-card-date"
-                  className="font-mono text-[10px] text-warm-stone mt-1"
+                  className="font-mono text-[11px] text-warm-stone mt-1"
                 >
                   {dateLabel}
                 </p>
@@ -199,7 +213,7 @@ export function Hero({
               <div className="mt-3 pt-3 border-t border-hairline flex items-center justify-between gap-2">
                 <span
                   id="hero-card-url"
-                  className="font-mono text-[10px] text-deep-charcoal truncate"
+                  className="font-mono text-[11px] text-deep-charcoal truncate"
                 >
                   twoofus.id/{slug}
                 </span>
@@ -210,7 +224,7 @@ export function Hero({
                   dateIso={dateIso}
                   location={location}
                   id="hero-pill-demo"
-                  className="font-mono text-[10px] text-terracotta hover:underline underline-offset-4 shrink-0"
+                  className="font-mono text-[11px] text-terracotta hover:underline underline-offset-4 shrink-0"
                 >
                   Buka →
                 </DemoLink>
