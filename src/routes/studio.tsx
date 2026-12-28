@@ -120,7 +120,7 @@ function StudioPage() {
                   }`}
                 >
                   <span
-                    className={`font-mono text-[10px] tracking-widest tabular-nums ${
+                    className={`font-mono text-[11px] tracking-widest tabular-nums ${
                       on ? 'text-warm-ivory/70' : 'text-terracotta'
                     }`}
                   >
