@@ -212,6 +212,25 @@ export function Navbar({ lenisRef, pageLinks }: Props) {
             {label}
           </SectionLink>
         ))}
+        <div className="pt-3">
+          {pageLinks ? (
+            <Link
+              to="/studio"
+              className="taste-btn flex items-center justify-center min-h-[46px] px-4 text-sm font-medium bg-deep-charcoal text-warm-ivory rounded hover:bg-terracotta w-full"
+              onClick={() => setDrawerOpen(false)}
+            >
+              Buat Undangan
+            </Link>
+          ) : (
+            <a
+              href="/studio"
+              className="taste-btn flex items-center justify-center min-h-[46px] px-4 text-sm font-medium bg-deep-charcoal text-warm-ivory rounded hover:bg-terracotta w-full"
+              onClick={() => setDrawerOpen(false)}
+            >
+              Buat Undangan
+            </a>
+          )}
+        </div>
       </div>
     </header>
   )
