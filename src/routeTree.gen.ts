@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as SplatRouteImport } from './routes/$'
 import { Route as StudioRouteImport } from './routes/studio'
 import { Route as AlbumSlugRouteImport } from './routes/album.$slug'
 import { Route as DemoSlugRouteImport } from './routes/demo.$slug'
@@ -17,6 +18,11 @@ import { Route as DemoSlugRouteImport } from './routes/demo.$slug'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SplatRoute = SplatRouteImport.update({
+  id: '/$',
+  path: '/$',
   getParentRoute: () => rootRouteImport,
 } as any)
 const StudioRoute = StudioRouteImport.update({
@@ -37,12 +43,14 @@ const DemoSlugRoute = DemoSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/$': typeof SplatRoute
   '/studio': typeof StudioRoute
   '/album/$slug': typeof AlbumSlugRoute
   '/demo/$slug': typeof DemoSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/$': typeof SplatRoute
   '/studio': typeof StudioRoute
   '/album/$slug': typeof AlbumSlugRoute
   '/demo/$slug': typeof DemoSlugRoute
@@ -50,20 +58,22 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/$': typeof SplatRoute
   '/studio': typeof StudioRoute
   '/album/$slug': typeof AlbumSlugRoute
   '/demo/$slug': typeof DemoSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/studio' | '/album/$slug' | '/demo/$slug'
+  fullPaths: '/' | '/$' | '/studio' | '/album/$slug' | '/demo/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/studio' | '/album/$slug' | '/demo/$slug'
-  id: '__root__' | '/' | '/studio' | '/album/$slug' | '/demo/$slug'
+  to: '/' | '/$' | '/studio' | '/album/$slug' | '/demo/$slug'
+  id: '__root__' | '/' | '/$' | '/studio' | '/album/$slug' | '/demo/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  SplatRoute: typeof SplatRoute
   StudioRoute: typeof StudioRoute
   AlbumSlugRoute: typeof AlbumSlugRoute
   DemoSlugRoute: typeof DemoSlugRoute
@@ -76,6 +86,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$': {
+      id: '/$'
+      path: '/$'
+      fullPath: '/$'
+      preLoaderRoute: typeof SplatRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/studio': {
@@ -104,6 +121,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  SplatRoute: SplatRoute,
   StudioRoute: StudioRoute,
   AlbumSlugRoute: AlbumSlugRoute,
   DemoSlugRoute: DemoSlugRoute,
