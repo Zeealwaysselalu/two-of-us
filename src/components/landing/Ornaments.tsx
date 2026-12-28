@@ -3,19 +3,20 @@ import type { CSSProperties } from 'react'
 type Props = {
   className?: string
   style?: CSSProperties
+  widthClass?: string
 }
 
 const delay = (ms: number): CSSProperties =>
   ({ '--d': `${ms}ms`, '--rv-d': `${ms}ms` }) as CSSProperties
 
 /** Fine-line divider: two rules opening around a small botanical knot. */
-export function Flourish({ className = '', style }: Props) {
+export function Flourish({ className = '', style, widthClass = 'w-[220px]' }: Props) {
   return (
     <svg
       viewBox="0 0 220 24"
       fill="none"
       aria-hidden="true"
-      className={`block h-6 w-[220px] max-w-full ${className}`}
+      className={`block h-6 ${widthClass} max-w-full ${className}`}
       style={style}
     >
       <path
