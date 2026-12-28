@@ -34,11 +34,25 @@ export function Hero({
     smoothScrollToY(lenisRef.current, Math.max(0, y))
   }
 
+  const toFaq = (e: React.MouseEvent) => {
+    e.preventDefault()
+    const el = document.getElementById('faq')
+    if (!el) return
+    const y = el.getBoundingClientRect().top + window.scrollY - 72
+    smoothScrollToY(lenisRef.current, Math.max(0, y))
+  }
+
   const tilt = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.pointerType !== 'mouse') return
     const r = e.currentTarget.getBoundingClientRect()
-    e.currentTarget.style.setProperty('--ty', String(((e.clientX - r.left) / r.width - 0.5) * -2))
-    e.currentTarget.style.setProperty('--tx', String(((e.clientY - r.top) / r.height - 0.5) * -2))
+    e.currentTarget.style.setProperty(
+      '--ty',
+      String(((e.clientX - r.left) / r.width - 0.5) * -2),
+    )
+    e.currentTarget.style.setProperty(
+      '--tx',
+      String(((e.clientY - r.top) / r.height - 0.5) * -2),
+    )
   }
   const untilt = (e: React.PointerEvent<HTMLDivElement>) => {
     e.currentTarget.style.removeProperty('--tx')
@@ -134,26 +148,44 @@ export function Hero({
                 Rp 49rb
               </span>
               <span className="block text-xs text-warm-stone mt-0.5">
-                Sekali bayar, ramah budget
+                Sekali bayar, tanpa langganan bulanan
               </span>
             </div>
             <div>
               <span className="block font-mono text-sm sm:text-base font-medium text-deep-charcoal tabular-nums">
-                Scan QR
+                5 mnt
               </span>
               <span className="block text-xs text-warm-stone mt-0.5">
-                Foto bareng &amp; bagi link album
+                Siap bikin undangan, tanpa aplikasi
               </span>
             </div>
             <div>
               <span className="block font-mono text-sm sm:text-base font-medium text-deep-charcoal tabular-nums">
-                6 Tema
+                0%
               </span>
               <span className="block text-xs text-warm-stone mt-0.5">
-                Siap pakai, bebas ganti
+                Potongan amplop digital, langsung ke rekeningmu
               </span>
             </div>
           </div>
+
+          <p
+            className="hero-rise mt-4 text-xs sm:text-[13px] leading-relaxed text-warm-stone max-w-xl"
+            style={{ '--d': '380ms' } as React.CSSProperties}
+          >
+            <span className="font-medium text-deep-charcoal">
+              Transparan dari awal.
+            </span>{' '}
+            Harga, masa aktif, dan fitur dijelaskan terbuka — tanpa biaya
+            tersembunyi.{' '}
+            <a
+              href="#faq"
+              onClick={toFaq}
+              className="font-medium text-deep-charcoal underline decoration-hairline-strong underline-offset-2 hover:text-terracotta hover:decoration-terracotta focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta"
+            >
+              Baca FAQ
+            </a>
+          </p>
         </div>
 
         <div className="lg:col-span-5">
