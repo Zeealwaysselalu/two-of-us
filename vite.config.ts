@@ -11,7 +11,10 @@ const config = defineConfig({
   resolve: { tsconfigPaths: true },
   plugins: [
     devtools(),
-    nitro({ rollupConfig: { external: [/^@sentry\//] } }),
+    nitro({
+      rollupConfig: { external: [/^@sentry\//] },
+      cloudflare: { deployConfig: true, nodeCompat: true, wrangler: { name: 'two-of-us' } },
+    }),
     tailwindcss(),
     tanstackStart(),
     viteReact(),
