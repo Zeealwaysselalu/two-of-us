@@ -13,7 +13,22 @@ const config = defineConfig({
     devtools(),
     nitro({
       rollupConfig: { external: [/^@sentry\//] },
-      cloudflare: { deployConfig: true, nodeCompat: true, wrangler: { name: 'two-of-us' } },
+      cloudflare: {
+        deployConfig: true,
+        nodeCompat: true,
+        wrangler: {
+          name: 'two-of-us',
+          observability: {
+            logs: {
+              enabled: false,
+              invocation_logs: true,
+            },
+            traces: {
+              enabled: false,
+            },
+          },
+        },
+      },
     }),
     tailwindcss(),
     tanstackStart(),
