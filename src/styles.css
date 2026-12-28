@@ -1,5 +1,7 @@
 @import 'tailwindcss';
 @plugin '@tailwindcss/forms';
+@custom-variant short (@media (min-width: 1024px) and (max-height: 920px));
+@custom-variant mini (@media (min-width: 1024px) and (max-height: 1080px));
 
 @theme {
   --color-warm-ivory: #f7f4ee;
@@ -345,6 +347,35 @@ html.intro-done #brand-preloader {
 .anim-zoom {
   animation: zoom-in 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+/* Studio notification: paper card, accent progress */
+@keyframes studio-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes studio-toast-progress {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+.studio-toast {
+  animation: studio-toast-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.studio-toast-bar {
+  transform-origin: left center;
+  animation: studio-toast-progress 3200ms linear forwards;
+}
+.studio-toast.is-paused .studio-toast-bar {
+  animation-play-state: paused;
+}
 details[open] .faq-answer {
   animation: fade-up 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -432,10 +463,15 @@ html.is-ready .hero-rise {
   transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .hero-photo {
-  transform: rotateY(calc(var(--ty, 0) * 5deg)) rotateX(calc(var(--tx, 0) * -5deg));
+  transform: rotateY(calc(var(--ty, 0) * 5deg))
+    rotateX(calc(var(--tx, 0) * -5deg));
 }
 .hero-card-float {
-  transform: translate3d(calc(var(--ty, 0) * -12px), calc(var(--tx, 0) * 10px), 0)
+  transform: translate3d(
+      calc(var(--ty, 0) * -12px),
+      calc(var(--tx, 0) * 10px),
+      0
+    )
     rotateY(calc(var(--ty, 0) * -3deg));
 }
 
@@ -461,7 +497,10 @@ html.is-ready .hero-rise {
   }
   100% {
     opacity: 0;
-    transform: translate(calc(-50% + var(--px) * 1.3), calc(-50% + var(--py) + 84px))
+    transform: translate(
+        calc(-50% + var(--px) * 1.3),
+        calc(-50% + var(--py) + 84px)
+      )
       rotate(var(--pr)) scale(0.9);
   }
 }

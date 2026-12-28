@@ -13,7 +13,7 @@ import { Templates } from '#/components/landing/Templates'
 import { useLenis } from '#/hooks/useLenis'
 import { useScrollReveal } from '#/hooks/useScrollReveal'
 import { formatIndonesianDate, slugifyCouple } from '#/lib/helpers'
-import { DEFAULT_STUDIO_STATE } from '#/lib/studio-state'
+import { DEFAULT_STUDIO_STATE, THEME_CHIPS } from '#/lib/studio-state'
 import type { StudioState } from '#/lib/studio-state'
 import { SITE_NAME, SITE_URL } from '#/lib/seo'
 import { INV_THEMES } from '#/lib/themes'
@@ -57,7 +57,10 @@ function Home() {
     const tones = ['bg-terracotta', 'bg-hairline-strong', 'bg-forest/60']
     const onClick = (e: MouseEvent) => {
       if (e.detail === 0 || !(e.target instanceof Element)) return
-      if (!e.target.closest('a.taste-btn[href^="#"], button.taste-btn')) return
+      const trigger = e.target.closest(
+        'a.taste-btn[href^="#"], button.taste-btn',
+      )
+      if (!trigger || trigger.hasAttribute('data-no-petal')) return
       for (let i = 0; i < 9; i++) {
         const p = document.createElement('span')
         p.className = `petal-burst ${tones[i % tones.length]}`
@@ -103,6 +106,13 @@ function Home() {
             location={state.location}
             onPickTheme={(theme: ThemeKey) => {
               setState((s) => ({ ...s, theme }))
+              const label =
+                THEME_CHIPS.find((chip) => chip.key === theme)?.label ?? theme
+              window.dispatchEvent(
+                new CustomEvent('twoofus:theme-picked', {
+                  detail: { theme, label },
+                }),
+              )
             }}
           />
           <Features couple={state.couple} dateIso={state.dateIso} slug={slug} />
@@ -110,7 +120,7 @@ function Home() {
           <Faq />
         </main>
         <ClosingCta />
-        <Footer />
+        <Footer lenisRef={lenisRef} />
       </div>
     </>
   )
