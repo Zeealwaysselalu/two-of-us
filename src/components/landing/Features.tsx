@@ -33,10 +33,31 @@ export function Features({ couple, dateIso, slug }: Props) {
             style={{ '--rv-d': '0ms' } as React.CSSProperties}
           >
             <span className="absolute top-5 right-5 lg:top-7 lg:right-7 font-mono text-[11px] uppercase tracking-[0.14em] text-terracotta border border-terracotta/45 bg-paper-low rounded-full px-2.5 py-0.5">
-              Premium
+              Lengkap
             </span>
             <div>
-              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-terracotta">
+              <span className="relative flex items-center pl-9 font-mono text-[11px] uppercase tracking-[0.16em] text-terracotta">
+                <span
+                  aria-hidden="true"
+                  className="absolute left-0 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-terracotta/35 bg-terracotta/10 text-terracotta leading-[0]"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={1.25}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="h-4 w-4"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <rect x="3.25" y="5.25" width="13.5" height="13.5" rx="2.25" />
+                    <circle cx="8" cy="9.75" r="1.25" />
+                    <path d="M4.4 16.9 8.6 12.7a1 1 0 0 1 1.42 0l4.6 4.6" />
+                    <path d="M18.75 2.9c.26 1.86 1.09 2.69 2.95 2.95-1.86.26-2.69 1.09-2.95 2.95-.26-1.86-1.09-2.69-2.95-2.95 1.86-.26 2.69-1.09 2.95-2.95Z" />
+                  </svg>
+                </span>
                 01 / ALBUM BERSAMA
               </span>
               <h3 className="font-serif text-2xl lg:text-3xl leading-snug font-medium text-deep-charcoal mt-1.5 mb-2">
@@ -71,24 +92,24 @@ export function Features({ couple, dateIso, slug }: Props) {
                 </AlbumLink>
               </div>
               <div className="lg:flex-1 lg:flex lg:items-center">
-              <div className="grid grid-cols-3 gap-1.5 w-full lg:h-[360px]">
-                <div className="aspect-[4/3] lg:aspect-auto lg:h-full rounded-sm overflow-hidden border border-hairline bg-soft-linen">
+              <div className="grid grid-cols-[2fr_1fr] grid-rows-2 gap-1.5 w-full lg:h-[280px]">
+                <div className="row-span-2 rounded-sm overflow-hidden border border-hairline bg-soft-linen">
                   <img
-                    src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=240&q=80"
+                    src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=640&q=80"
                     alt="Foto tamu 1"
                     loading="lazy"
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <div className="aspect-[4/3] lg:aspect-auto lg:h-full rounded-sm overflow-hidden border border-hairline bg-soft-linen">
+                <div className="rounded-sm overflow-hidden border border-hairline bg-soft-linen">
                   <img
-                    src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=240&q=80"
+                    src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=640&q=80"
                     alt="Foto tamu 2"
                     loading="lazy"
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <div className="aspect-[4/3] lg:aspect-auto lg:h-full rounded-sm border border-dashed border-hairline-strong bg-paper-low flex items-center justify-center font-mono text-[10px] text-warm-stone">
+                <div className="rounded-sm border border-dashed border-hairline-strong bg-paper-low flex items-center justify-center font-mono text-[10px] text-warm-stone">
                   + Foto
                 </div>
               </div>
@@ -102,7 +123,7 @@ export function Features({ couple, dateIso, slug }: Props) {
             style={{ '--rv-d': '60ms' } as React.CSSProperties}
           >
             <div>
-              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-terracotta">
+              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-terracotta">
                 02 / WHATSAPP PERSONAL
               </span>
               <h3 className="font-serif text-2xl leading-snug font-medium text-deep-charcoal mt-1.5 mb-2">
@@ -133,7 +154,7 @@ export function Features({ couple, dateIso, slug }: Props) {
             style={{ '--rv-d': '120ms' } as React.CSSProperties}
           >
             <div>
-              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-terracotta">
+              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-terracotta">
                 03 / REKAP KEHADIRAN
               </span>
               <h3 className="font-serif text-2xl leading-snug font-medium text-deep-charcoal mt-1.5 mb-2">
@@ -154,7 +175,7 @@ export function Features({ couple, dateIso, slug }: Props) {
                   style={{ width: '82%' }}
                 />
               </div>
-              <div className="flex items-center justify-between gap-2 font-mono text-[10px] text-warm-stone">
+              <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-warm-stone">
                 <span>82% Hadir (248 Kursi)</span>
                 <span>11% Berhalangan</span>
               </div>
@@ -167,7 +188,7 @@ export function Features({ couple, dateIso, slug }: Props) {
             style={{ '--rv-d': '180ms' } as React.CSSProperties}
           >
             <div>
-              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-terracotta">
+              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-terracotta">
                 04 / TANDA KASIH
               </span>
               <h3 className="font-serif text-2xl leading-snug font-medium text-deep-charcoal mt-1.5 mb-2">
@@ -179,14 +200,14 @@ export function Features({ couple, dateIso, slug }: Props) {
               </p>
             </div>
             <div className="bg-warm-ivory border border-hairline rounded p-3.5 min-h-[116px] flex flex-col justify-center gap-2">
-              <p className="font-mono text-[10px] uppercase tracking-wide text-warm-stone">
+              <p className="font-mono text-[11px] uppercase tracking-wide text-warm-stone">
                 BANK BCA · A.N. NADIA LARASATI
               </p>
               <div className="flex items-center justify-between gap-2">
                 <span className="font-mono text-sm text-deep-charcoal tabular-nums">
                   5420 8819 20
                 </span>
-                <span className="font-mono text-[10px] uppercase tracking-wide text-deep-charcoal bg-paper-low border border-hairline px-2 py-1 rounded">
+                <span className="font-mono text-[11px] uppercase tracking-wide text-deep-charcoal bg-paper-low border border-hairline px-2 py-1 rounded">
                   Salin
                 </span>
               </div>
@@ -199,7 +220,7 @@ export function Features({ couple, dateIso, slug }: Props) {
             style={{ '--rv-d': '240ms' } as React.CSSProperties}
           >
             <div>
-              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-terracotta">
+              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-terracotta">
                 05 / FLEKSIBEL
               </span>
               <h3 className="font-serif text-2xl leading-snug font-medium text-deep-charcoal mt-1.5 mb-2">
@@ -212,7 +233,7 @@ export function Features({ couple, dateIso, slug }: Props) {
               </p>
             </div>
             <div className="bg-warm-ivory border border-hairline rounded p-3.5 min-h-[116px] flex items-center justify-center">
-              <div className="flex items-center gap-2 w-full font-mono text-[10px] uppercase tracking-wide text-deep-charcoal">
+              <div className="flex items-center gap-2 w-full font-mono text-[11px] uppercase tracking-wide text-deep-charcoal">
                 <span className="shrink-0 bg-paper-low border border-hairline rounded px-2 py-1">
                   Edit
                 </span>
@@ -240,7 +261,7 @@ export function Features({ couple, dateIso, slug }: Props) {
             style={{ '--rv-d': '300ms' } as React.CSSProperties}
           >
             <div>
-              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-terracotta">
+              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-terracotta">
                 06 / NAVIGASI HARI-H
               </span>
               <h3 className="font-serif text-2xl leading-snug font-medium text-deep-charcoal mt-1.5 mb-2">
@@ -256,10 +277,10 @@ export function Features({ couple, dateIso, slug }: Props) {
                 Plataran Senayan, Jakarta
               </p>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="font-mono text-[10px] uppercase tracking-wide text-deep-charcoal bg-paper-low border border-hairline rounded px-2.5 py-1">
+                <span className="font-mono text-[11px] uppercase tracking-wide text-deep-charcoal bg-paper-low border border-hairline rounded px-2.5 py-1">
                   Buka Maps
                 </span>
-                <span className="font-mono text-[10px] uppercase tracking-wide text-deep-charcoal bg-paper-low border border-hairline rounded px-2.5 py-1">
+                <span className="font-mono text-[11px] uppercase tracking-wide text-deep-charcoal bg-paper-low border border-hairline rounded px-2.5 py-1">
                   Simpan .ics
                 </span>
               </div>
