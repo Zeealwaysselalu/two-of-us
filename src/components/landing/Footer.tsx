@@ -14,7 +14,7 @@ export function Footer() {
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8 lg:px-10 space-y-6">
         <div className="flex flex-col items-center gap-2 pb-2">
           <Rings className="w-14 h-14 text-terracotta" />
-          <Flourish className="w-[190px] text-terracotta/80" />
+          <Flourish widthClass="w-[190px]" className="text-terracotta/80" />
         </div>
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 pb-6 border-b border-hairline">
           <div>
