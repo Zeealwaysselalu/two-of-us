@@ -1,6 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { BrandPreloader } from '#/components/BrandPreloader'
+import { ClosingCta } from '#/components/landing/ClosingCta'
 import { Faq } from '#/components/landing/Faq'
 import { Features } from '#/components/landing/Features'
 import { Footer } from '#/components/landing/Footer'
@@ -50,6 +51,29 @@ function Home() {
   const lenisRef = useLenis()
   useScrollReveal(true)
 
+  // Tabur bunga: petals scatter from in-page CTA clicks
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const tones = ['bg-terracotta', 'bg-hairline-strong', 'bg-forest/60']
+    const onClick = (e: MouseEvent) => {
+      if (e.detail === 0 || !(e.target instanceof Element)) return
+      if (!e.target.closest('a.taste-btn[href^="#"], button.taste-btn')) return
+      for (let i = 0; i < 9; i++) {
+        const p = document.createElement('span')
+        p.className = `petal-burst ${tones[i % tones.length]}`
+        p.style.left = `${e.clientX}px`
+        p.style.top = `${e.clientY}px`
+        p.style.setProperty('--px', `${(Math.random() - 0.5) * 130}px`)
+        p.style.setProperty('--py', `${-30 - Math.random() * 70}px`)
+        p.style.setProperty('--pr', `${(Math.random() - 0.5) * 260}deg`)
+        document.body.appendChild(p)
+        p.addEventListener('animationend', () => p.remove(), { once: true })
+      }
+    }
+    document.addEventListener('click', onClick)
+    return () => document.removeEventListener('click', onClick)
+  }, [])
+
   const slug = slugifyCouple(state.couple)
   const dateLabel = formatIndonesianDate(state.dateIso)
   const themeLabel = INV_THEMES[state.theme].label
@@ -85,6 +109,7 @@ function Home() {
           <Pricing />
           <Faq />
         </main>
+        <ClosingCta />
         <Footer />
       </div>
     </>
