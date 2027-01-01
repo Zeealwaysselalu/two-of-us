@@ -84,18 +84,19 @@ export function safeCopyText(text: string): Promise<boolean> {
       }
     }
 
-    void navigator.clipboard
+    const clipboard = navigator.clipboard as Clipboard | undefined
+    if (!clipboard || typeof clipboard.writeText !== 'function') {
+      fallbackCopy()
+      return
+    }
+    void clipboard
       .writeText(text)
       .then(() => resolve(true))
       .catch(fallbackCopy)
   })
 }
 
-export function buildDemoPath(
-  couple: string,
-  theme: string,
-  guest?: string,
-) {
+export function buildDemoPath(couple: string, theme: string, guest?: string) {
   const slug = slugifyCouple(couple)
   const params = new URLSearchParams()
   params.set('theme', theme)
